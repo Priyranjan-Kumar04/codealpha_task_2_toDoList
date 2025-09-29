@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskMaster Pro - Your Ultimate Task Manager</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<body class="background-theme">
+    <div class="theme-toggle-container">
+        <button id="theme-toggle" class="theme-toggle" aria-label="Toggle dark/light mode">
+            <i class="fas fa-moon"></i>
+            <i class="fas fa-sun"></i>
+        </button>
+    </div>
+    <div class="container">
+        <header>
+            <h1>TaskMaster</h1>
+            <p>Organize your daily tasks efficiently</p>
+        </header>
+        
+        <div class="todo-container">
+            <form id="task-form">
+                <div class="task-input-group">
+                    <input 
+                        type="text" 
+                        id="task-input" 
+                        placeholder="Add a new task..."
+                        autocomplete="off"
+                        required
+                    >
+                    <div class="task-options">
+                        <select id="task-priority" class="task-priority">
+                            <option value="low">Low</option>
+                            <option value="medium" selected>Medium</option>
+                            <option value="high">High</option>
+                        </select>
+                        <input type="date" id="task-due-date" class="task-due-date">
+                        <input type="text" id="task-category" class="task-category" placeholder="Category (e.g., Work, Personal)">
+                    </div>
+                </div>
+                <button type="submit" id="add-btn">
+                    <i class="fas fa-plus"></i>
+                </button>
+            </form>
+
+            <div class="filters">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="pending">Pending</button>
+                <button class="filter-btn" data-filter="completed">Completed</button>
+            </div>
+
+            <ul id="task-list">
+                <!-- Tasks will be added here dynamically -->
+            </ul>
+
+            <div class="task-stats">
+                <span id="task-count">0 tasks left</span>
+                <button id="clear-completed">Clear Completed</button>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>TaskMaster &copy; 2025 | Stay Productive!</p>
+    </footer>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
